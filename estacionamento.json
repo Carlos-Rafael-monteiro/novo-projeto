@@ -278,6 +278,24 @@
       "tipo_cliente": "avulso",
       "valor_total": 15.0,
       "forma_pagamento": "pix"
+    },
+    {
+      "placa": "SUF4J43",
+      "entrada": "2026-09-29 13:38:42",
+      "status": "finalizado",
+      "saida": "2026-09-29 13:39:33",
+      "tipo_cliente": "avulso",
+      "valor_total": 15.0,
+      "forma_pagamento": "pix"
+    },
+    {
+      "placa": "SUF4J43",
+      "entrada": "2026-09-29 13:40:37",
+      "status": "finalizado",
+      "saida": "2026-09-29 13:41:10",
+      "tipo_cliente": "avulso",
+      "valor_total": 15.0,
+      "forma_pagamento": "pix"
     }
   ],
   "tarifas": {
