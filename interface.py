@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from estacionamento import Estacionamento
+from estacionamento import criar_estacionamento
 
 
 class TelaLogin:
@@ -459,11 +459,7 @@ class InterfaceEstacionamento:
         self.root.resizable(False, False)
         self.root.configure(bg="#0f172a")
 
-        # Instancia o núcleo do sistema com persistência em JSON.
-        self.estacionamento = Estacionamento(storage_type="json")
-        self.estacionamento.carregar()
-        self.estacionamento.definir_tarifa("carro", 15.0)
-        self.estacionamento.definir_tarifa("moto", 8.0)
+        self.estacionamento = criar_estacionamento()
 
         self.usuario = usuario
         self.perfil = self.estacionamento.obter_perfil_usuario(usuario) or "administrador"
@@ -558,7 +554,7 @@ def main() -> None:
 
 def autenticar(usuario: str, senha: str, root: tk.Tk) -> bool:
     """Autentica o operador usando as credenciais do estacionamento."""
-    estacionamento = Estacionamento(storage_type="json")
+    estacionamento = criar_estacionamento()
     if estacionamento.autenticar_usuario(usuario, senha):
         return True
     messagebox.showerror("Erro", "Usuário ou senha inválidos")

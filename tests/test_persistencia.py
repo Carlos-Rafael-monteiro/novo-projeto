@@ -2,8 +2,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from estacionamento import Estacionamento
+from estacionamento import Estacionamento, criar_estacionamento
 
 
 class PersistenciaTests(unittest.TestCase):
@@ -53,6 +54,27 @@ class PersistenciaTests(unittest.TestCase):
 
             self.assertTrue(novo_estacionamento.autenticar_usuario("caixa", "senha-caixa"))
             self.assertEqual(novo_estacionamento.obter_perfil_usuario("caixa"), "operador")
+
+    def test_criar_estacionamento_compartilha_configuracao_e_dados(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            caminho = Path(tmp_dir) / "estacionamento.json"
+            original = Estacionamento(storage_path=str(caminho))
+            original.cadastrar_cliente("avulso", "Ana", "ABC1234", "11999990000")
+            original.salvar()
+
+            with mock.patch.dict(
+                "os.environ",
+                {
+                    "ESTACIONAMENTO_STORAGE_TYPE": "json",
+                    "ESTACIONAMENTO_JSON_PATH": str(caminho),
+                },
+            ):
+                compartilhado = criar_estacionamento()
+
+            self.assertEqual(compartilhado.storage_type, "json")
+            self.assertEqual(compartilhado.listar_clientes()[0]["nome"], "Ana")
+            self.assertEqual(compartilhado.obter_tarifa("carro"), 15.0)
+            self.assertEqual(compartilhado.obter_tarifa("moto"), 8.0)
 
 
 if __name__ == "__main__":

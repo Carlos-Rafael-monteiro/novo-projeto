@@ -31,9 +31,11 @@ Este projeto implementa um sistema completo de estacionamento com uma estrutura 
 
 - main.py: ponto de entrada da aplicação desktop
 - interface.py: telas de login, cadastro e controle de entrada/saída
-- estacionamento.py: regras de negócio e persistência
+- estacionamento.py: regras de negócio, persistência e inicialização compartilhadas pela versão web e desktop
 - app.py: versão web baseada em Flask
 - tests/: testes automatizados para validar o funcionamento
+
+As versões web e desktop compartilham as regras de negócio, o armazenamento e as tarifas definidos em `estacionamento.py`. Para que uma mudança de comportamento seja aplicada às duas interfaces, altere o núcleo compartilhado; ajustes visuais continuam específicos de cada interface.
 
 ## Como executar
 

@@ -6,6 +6,13 @@
       "placa": "HNR-9112",
       "telefone": "11979896473",
       "valor_mensal": 220.0
+    },
+    {
+      "tipo": "mensalista",
+      "nome": "rafael",
+      "placa": "DTE-6015",
+      "telefone": "11979896473",
+      "valor_mensal": 280.0
     }
   ],
   "movimentacoes": [
@@ -296,6 +303,25 @@
       "tipo_cliente": "avulso",
       "valor_total": 15.0,
       "forma_pagamento": "pix"
+    },
+    {
+      "placa": "ABC-1234",
+      "entrada": "2026-12-08 21:55:22",
+      "status": "finalizado",
+      "saida": "2026-12-08 22:04:06",
+      "tipo_cliente": "avulso",
+      "valor_total": 15.0,
+      "forma_pagamento": "pix"
+    },
+    {
+      "placa": "DTE-6015",
+      "entrada": "2026-12-08 22:05:07",
+      "status": "ativo"
+    },
+    {
+      "placa": "UGF1I15",
+      "entrada": "2026-12-08 22:05:27",
+      "status": "ativo"
     }
   ],
   "tarifas": {

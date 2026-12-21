@@ -2,13 +2,10 @@ import os
 
 from flask import Flask, abort, redirect, render_template_string, request, url_for
 
-from estacionamento import Estacionamento
+from estacionamento import criar_estacionamento
 
 app = Flask(__name__)
-estacionamento = Estacionamento(storage_type=os.getenv("ESTACIONAMENTO_STORAGE_TYPE", "json"))
-estacionamento.carregar()
-estacionamento.definir_tarifa("carro", 15.0)
-estacionamento.definir_tarifa("moto", 8.0)
+estacionamento = criar_estacionamento()
 
 HTML = """
 <!doctype html>

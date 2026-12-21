@@ -478,3 +478,14 @@ class Estacionamento:
         if not re.fullmatch(r"[A-Za-z0-9_]+", banco):
             raise ValueError("Nome de banco MySQL inválido")
         return banco
+
+
+def criar_estacionamento() -> Estacionamento:
+    """Cria o núcleo compartilhado pelas interfaces web e desktop."""
+    estacionamento = Estacionamento(
+        storage_type=os.getenv("ESTACIONAMENTO_STORAGE_TYPE", "json")
+    )
+    estacionamento.carregar()
+    estacionamento.definir_tarifa("carro", 15.0)
+    estacionamento.definir_tarifa("moto", 8.0)
+    return estacionamento
